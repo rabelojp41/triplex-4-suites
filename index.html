@@ -6,6 +6,8 @@
 <title>Vende-se · Triplex 4 suítes · Casa modelo decorada</title>
 <meta name="description" content="Triplex com 4 suítes, casa modelo decorada. Veja as fotos e agende sua visita.">
 <meta property="og:title" content="Triplex com 4 suítes · Casa modelo decorada">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/brands.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/fontawesome.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -42,7 +44,7 @@ h2{font-size:28px;font-weight:500;margin:0 0 18px;line-height:1.15}
 .cta{text-align:center;padding-top:8px}
 .cta h2{margin-bottom:6px}
 .cta p{color:var(--mute);margin:0 0 4px}
-.tel{font-size:22px;font-weight:500;white-space:nowrap;color:var(--ink)}
+.tel{font-size:24px;font-weight:500;white-space:nowrap;color:var(--ink);text-decoration:none}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:10px;justify-content:center;padding:12px max(4vw,14px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:99px;font-weight:500;font-size:17px;text-decoration:none;white-space:nowrap}
 .wa{background:var(--wa);color:#fff;flex:1;max-width:420px}
@@ -88,12 +90,12 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:0 16px 24px}
 <section class="band cta">
   <h2>Vende-se. Agende sua visita!</h2>
   <p>Fale com a gente pelo WhatsApp ou ligue:</p>
-  <div class="tel">(11) 9 5193-0177</div>
+  <a class="tel" id="wa2" href="#"><i class="fa-brands fa-whatsapp" aria-hidden="true" style="color:var(--wa)"></i> (11) 9 5193-0177</a>
 </section>
 <footer>Fotos do imóvel.</footer>
 
 <nav class="bar">
-  <a class="btn wa" id="wa" href="#">WhatsApp · Agendar visita</a>
+  <a class="btn wa" id="wa" href="#"><i class="fa-brands fa-whatsapp" aria-hidden="true" style="font-size:24px"></i>WhatsApp · Agendar visita</a>
   <a class="btn call" href="tel:+5511951930177" aria-label="Ligar (11) 9 5193-0177">✆<span class="t">&nbsp;Ligar</span></a>
 </nav>
 
@@ -124,7 +126,7 @@ const grid=document.getElementById('grid'),track=document.getElementById('track'
 grid.innerHTML=fotos.map((f,i)=>`<button class="ph${f[2]?' tall':''}" data-i="${i}"><img src="img/${f[0]}.jpg" alt="${f[1]}" loading="lazy"><span>${f[1]}</span></button>`).join('');
 track.innerHTML=fotos.map(f=>`<div class="slide"><img src="img/${f[0]}.jpg" alt="${f[1]}" loading="lazy"><span>${f[1]}</span></div>`).join('');
 const msg='Olá! Vi a placa do triplex de 4 suítes e gostaria de agendar uma visita.';
-document.getElementById('wa').href='https://wa.me/5511951930177?text='+encodeURIComponent(msg);
+document.getElementById('wa').href=document.getElementById('wa2').href='https://wa.me/5511951930177?text='+encodeURIComponent(msg);
 let cur=0;
 const go=i=>{cur=Math.max(0,Math.min(fotos.length-1,i));track.children[cur].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});cnt.textContent=(cur+1)+' / '+fotos.length};
 const open=i=>{lb.classList.add('on');document.body.style.overflow='hidden';requestAnimationFrame(()=>{track.scrollLeft=track.clientWidth*i;cur=i;cnt.textContent=(i+1)+' / '+fotos.length});document.getElementById('close').focus()};
